@@ -15,20 +15,6 @@
   DTS:VersionGUID="{76130E88-2A6D-4672-8A35-C6D30F373657}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
-  <DTS:ConnectionManagers>
-    <DTS:ConnectionManager
-      DTS:refId="Package.ConnectionManagers[.\atlas.AdvWrk17]"
-      DTS:CreationName="OLEDB"
-      DTS:DTSID="{B85FF1CC-CAD4-45D8-A143-5D6D15B44137}"
-      DTS:ObjectName=".\atlas.AdvWrk17">
-      <DTS:ObjectData>
-        <DTS:ConnectionManager
-          DTS:ConnectRetryCount="1"
-          DTS:ConnectRetryInterval="5"
-          DTS:ConnectionString="Data Source=.\atlas;Initial Catalog=AdvWrk17;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;" />
-      </DTS:ObjectData>
-    </DTS:ConnectionManager>
-  </DTS:ConnectionManagers>
   <DTS:Variables />
   <DTS:Executables>
     <DTS:Executable
@@ -641,8 +627,8 @@
               <connections>
                 <connection
                   refId="Package\Import Products\Import Products(Insert).Connections[OleDbConnection]"
-                  connectionManagerID="Package.ConnectionManagers[.\atlas.AdvWrk17]"
-                  connectionManagerRefId="Package.ConnectionManagers[.\atlas.AdvWrk17]"
+                  connectionManagerID="{E1EBEB1F-4DD2-4DD2-A7C7-23476C5E505E}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[AdvWrk17]"
                   description="The OLE DB runtime connection used to access the database."
                   name="OleDbConnection" />
               </connections>
@@ -905,8 +891,8 @@ where [refTable].[ProductID] = ?</property>
               <connections>
                 <connection
                   refId="Package\Import Products\Lookup.Connections[OleDbConnection]"
-                  connectionManagerID="Package.ConnectionManagers[.\atlas.AdvWrk17]"
-                  connectionManagerRefId="Package.ConnectionManagers[.\atlas.AdvWrk17]"
+                  connectionManagerID="{E1EBEB1F-4DD2-4DD2-A7C7-23476C5E505E}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[AdvWrk17]"
                   description="Connection manager used to access lookup data."
                   name="OleDbConnection" />
               </connections>
@@ -1601,8 +1587,8 @@ where [refTable].[ProductID] = ?</property>
               <connections>
                 <connection
                   refId="Package\Import Products\Stage Product.Connections[OleDbConnection]"
-                  connectionManagerID="Package.ConnectionManagers[.\atlas.AdvWrk17]"
-                  connectionManagerRefId="Package.ConnectionManagers[.\atlas.AdvWrk17]"
+                  connectionManagerID="{E1EBEB1F-4DD2-4DD2-A7C7-23476C5E505E}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[AdvWrk17]"
                   description="The OLE DB runtime connection used to access the database."
                   name="OleDbConnection" />
               </connections>
