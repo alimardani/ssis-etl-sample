@@ -396,3 +396,6 @@ FodyWeavers.xsd
 
 # JetBrains Rider
 *.sln.iml
+
+# Files moved here by ImportCSV.dtsx after a run
+src/Data/Processed/*.csv

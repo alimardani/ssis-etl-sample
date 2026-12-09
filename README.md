@@ -1,52 +1,62 @@
-# SSIS Package: CSV File Importer with Table Row Count Check
+# SSIS Sample
 
-This SSIS package is designed to import data from CSV files into a SQL Server database. It includes logic to handle scenarios where data already exists in the target table, ensuring that the table is truncated before new data is imported.
+A small SQL Server Integration Services (SSIS) project for learning. It loads product data from CSV files into SQL Server.
 
-## Features
+## Packages
 
-- **Table Row Count Check**: 
-  - The package starts by checking the row count of the target table using an **Execute SQL Task** component.
-  - If the row count is greater than zero, the table is truncated.
-  - If the row count is zero, the package skips truncation and proceeds directly to the import section.
+| Package | What it does |
+| --- | --- |
+| `ImportCSV.dtsx` | Loads every CSV file in the Data folder into `dbo.ImportProducts`, then moves the files to the Processed folder. |
+| `Products.dtsx` | Adds new products to `dbo.ProductsCSV` and updates changed names, one row at a time. |
+| `ControlFlow.dtsx` | Does the same as `Products.dtsx`, but updates all changed names with one SQL statement. |
+| `Test.dtsx` | Empty package. |
 
-- **CSV File Import with Foreach Loop**:
-  - The package uses a **Foreach Loop Container** to loop through all CSV files in the specified Data folder.
-  - For each CSV file found, the package performs the following operations.
+### How ImportCSV works
 
-- **Data Flow Task**:
-  - The **Data Flow Task** handles the import of data from the CSV files into the database.
-  - **Flat File Source**: Reads data from the CSV file.
-  - **OLE DB Destination**: Inserts the data into the target SQL Server database table.
+1. Starts a transaction.
+2. Counts the rows in the table. If there are any, it empties the table.
+3. Loads each CSV file.
+4. Commits. If any file fails, everything is rolled back and the table keeps its old data.
+5. Moves each file to the Processed folder and adds the date and time to its name, for example `Products_20260310_175434.csv`.
 
-- **Post-Import File Handling**:
-  - After successfully importing the data, a **File System Task** moves the processed CSV file to a designated **Processed** folder, ensuring that it is not reprocessed in subsequent runs.
+## What you need
 
-## Folder Structure
+- SQL Server with Integration Services
+- Visual Studio 2022 with the SQL Server Integration Services Projects extension
 
-- **Data Folder**: This is where the package looks for CSV files to import.
-- **Processed Folder**: After processing, CSV files are moved here.
+## Setup
 
-## Package Flow
+1. Create the tables:
 
-1. **Row Count Check**: The package first checks the row count of the target table.
-   - If rows exist, the table is truncated.
-   - If no rows exist, the package skips truncation.
+   ```powershell
+   sqlcmd -S .\atlas -d AdvWrk17 -E -i scripts\setup-database.sql
+   ```
 
-2. **Foreach Loop**: Iterates over each CSV file in the Data folder.
+2. Open `src\FirstSample\FirstSample.sln` in Visual Studio.
 
-3. **Data Flow**:
-   - Reads the CSV file.
-   - Imports the data into the SQL Server table.
+3. Check the project parameters (`Project.params`) and change them to match your machine:
 
-4. **File System Task**: Moves the processed CSV file to the Processed folder.
+   | Parameter | Meaning |
+   | --- | --- |
+   | `SourceServer` | SQL Server name |
+   | `SourceDB` | Database name |
+   | `DataFolder` | Folder with the CSV files |
+   | `ProcessedFolder` | Folder the files are moved to |
 
-## How to Run
+4. Run a package with **Start** (F5).
 
-1. Ensure that the Data folder contains the CSV files you want to import.
-2. Configure the connection strings in the SSIS package to point to your SQL Server instance and the appropriate database.
-3. Run the SSIS package.
+A sample file is in `src\Data\Products.csv`.
 
-## Requirements
+## Deploy and schedule (optional)
 
-- **SQL Server**: The package requires SQL Server with SSIS enabled.
-- **SSIS**: SQL Server Integration Services (SSIS) must be installed.
+Build the project first, then:
+
+```powershell
+# Deploy to the SSIS catalog (SSISDB)
+.\scripts\deploy.ps1
+
+# Create a SQL Server Agent job that runs ImportCSV every day at 02:00
+sqlcmd -S .\atlas -E -i scripts\create-agent-job.sql
+```
+
+Both scripts use the server `.\atlas` and the catalog folder `FirstSSIS`. Open them to change these values.

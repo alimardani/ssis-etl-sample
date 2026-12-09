@@ -17,9 +17,26 @@
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
     <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[AdvWrk17 Transaction]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{6F1B2E7C-0A54-4C3D-9B8E-2D4A7C5E9F10}"
+      DTS:ObjectName="AdvWrk17 Transaction">
+      <DTS:PropertyExpression
+        DTS:Name="InitialCatalog">@[$Project::SourceDB]</DTS:PropertyExpression>
+      <DTS:PropertyExpression
+        DTS:Name="ServerName">@[$Project::SourceServer]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Retain="True"
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=.\atlas;Initial Catalog=AdvWrk17;Provider=SQLOLEDB.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
       DTS:refId="Package.ConnectionManagers[Flat File Connection Manager]"
       DTS:CreationName="FLATFILE"
-      DTS:DTSID="{9CD548C6-747E-4643-BA9F-DBD47D790118}"
+      DTS:DTSID="{5D0C3A9E-2B74-4F16-8E41-7A9B6C2D1F03}"
       DTS:ObjectName="Flat File Connection Manager">
       <DTS:PropertyExpression
         DTS:Name="ConnectionString">@[User::FileNamePath]</DTS:PropertyExpression>
@@ -32,7 +49,7 @@
           DTS:RowDelimiter=""
           DTS:TextQualifier="_x003C_none_x003E_"
           DTS:CodePage="1252"
-          DTS:ConnectionString="C:\1358909BCLTD\Learning\SQL Server\SSIS Projects\Data\Products.csv">
+          DTS:ConnectionString="C:\1358909BCLTD\Learning\SSIS-Sample\src\Data\Products.csv">
           <DTS:FlatFileColumns>
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -132,12 +149,34 @@
   <DTS:Variables>
     <DTS:Variable
       DTS:CreationName=""
+      DTS:DTSID="{A3C9E1D2-7B46-4F0A-8C15-3E2D9B6F4A71}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[$Project::ProcessedFolder] + &quot;\\&quot; + LEFT(@[User::FileName], LEN(@[User::FileName]) - 4) + &quot;_&quot; + (DT_WSTR, 4) YEAR(@[System::StartTime]) + RIGHT(&quot;0&quot; + (DT_WSTR, 2) MONTH(@[System::StartTime]), 2) + RIGHT(&quot;0&quot; + (DT_WSTR, 2) DAY(@[System::StartTime]), 2) + &quot;_&quot; + RIGHT(&quot;0&quot; + (DT_WSTR, 2) DATEPART(&quot;hh&quot;, @[System::StartTime]), 2) + RIGHT(&quot;0&quot; + (DT_WSTR, 2) DATEPART(&quot;mi&quot;, @[System::StartTime]), 2) + RIGHT(&quot;0&quot; + (DT_WSTR, 2) DATEPART(&quot;ss&quot;, @[System::StartTime]), 2) + &quot;.csv&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ArchiveFilePath">
+      <DTS:VariableValue
+        DTS:DataType="8">C:\1358909BCLTD\Learning\SSIS-Sample\src\Data\Processed\Products_20240101_000000.csv</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{B7D40F2E-5A18-4E93-9C6B-1F8A2D3E5C04}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="RIGHT(@[User::FileNamePath], FINDSTRING(REVERSE(@[User::FileNamePath]), &quot;\\&quot;, 1) - 1)"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FileName">
+      <DTS:VariableValue
+        DTS:DataType="8">Products.csv</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
       DTS:DTSID="{D4C58B79-3891-40BE-A79C-B9FE188A5B0C}"
       DTS:IncludeInDebugDump="2345"
       DTS:Namespace="User"
       DTS:ObjectName="FileNamePath">
       <DTS:VariableValue
-        DTS:DataType="8">C:\1358909BCLTD\Learning\SQL Server\SSIS Projects\Data\Products.csv</DTS:VariableValue>
+        DTS:DataType="8">C:\1358909BCLTD\Learning\SSIS-Sample\src\Data\Products.csv</DTS:VariableValue>
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
@@ -151,21 +190,23 @@
   </DTS:Variables>
   <DTS:Executables>
     <DTS:Executable
-      DTS:refId="Package\Foreach Loop Over CSV Files"
+      DTS:refId="Package\Archive Processed Files"
       DTS:CreationName="STOCK:FOREACHLOOP"
       DTS:Description="Foreach Loop Container"
-      DTS:DTSID="{219C0E17-A96B-48BA-BCA5-7C64FD5C9D37}"
+      DTS:DTSID="{C2E5A8F1-3D64-4B7A-9E02-6A1F4C8D7B35}"
       DTS:ExecutableType="STOCK:FOREACHLOOP"
       DTS:LocaleID="-1"
-      DTS:ObjectName="Foreach Loop Over CSV Files">
+      DTS:ObjectName="Archive Processed Files">
       <DTS:ForEachEnumerator
         DTS:CreationName="Microsoft.ForEachFileEnumerator"
-        DTS:DTSID="{366E80DC-7292-41D4-9AAA-DAD67D5679FE}"
-        DTS:ObjectName="{366E80DC-7292-41D4-9AAA-DAD67D5679FE}">
+        DTS:DTSID="{E8A1C4D7-2F53-4B96-8D0E-7C3B5A9F1E26}"
+        DTS:ObjectName="{E8A1C4D7-2F53-4B96-8D0E-7C3B5A9F1E26}">
+        <DTS:PropertyExpression
+          DTS:Name="Directory">@[$Project::DataFolder]</DTS:PropertyExpression>
         <DTS:ObjectData>
           <ForEachFileEnumeratorProperties>
             <FEFEProperty
-              Folder="C:\1358909BCLTD\Learning\SQL Server\SSIS Projects\Data" />
+              Folder="C:\1358909BCLTD\Learning\SSIS-Sample\src\Data" />
             <FEFEProperty
               FileSpec="*.csv" />
             <FEFEProperty
@@ -178,26 +219,115 @@
       <DTS:Variables />
       <DTS:Executables>
         <DTS:Executable
-          DTS:refId="Package\Foreach Loop Over CSV Files\File System Task"
+          DTS:refId="Package\Archive Processed Files\Move File to Processed"
           DTS:CreationName="Microsoft.FileSystemTask"
           DTS:Description="File System Task"
-          DTS:Disabled="True"
           DTS:DTSID="{2E189C3F-7C8C-45D9-8449-76766E840A31}"
           DTS:ExecutableType="Microsoft.FileSystemTask"
           DTS:LocaleID="-1"
-          DTS:ObjectName="File System Task"
+          DTS:ObjectName="Move File to Processed"
           DTS:TaskContact="File System Task;Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-          DTS:ThreadHint="1">
+          DTS:ThreadHint="0">
           <DTS:Variables />
           <DTS:ObjectData>
             <FileSystemData
-              TaskOperationType="MoveFile"
+              TaskOperationType="RenameFile"
               TaskSourcePath="User::FileNamePath"
               TaskIsSourceVariable="True"
-              TaskDestinationPath="$Project::ProcessedFolder"
+              TaskDestinationPath="User::ArchiveFilePath"
               TaskIsDestinationVariable="True" />
           </DTS:ObjectData>
         </DTS:Executable>
+      </DTS:Executables>
+      <DTS:ForEachVariableMappings>
+        <DTS:ForEachVariableMapping
+          DTS:CreationName=""
+          DTS:DTSID="{F4B7D2A9-6C18-4E35-A0D3-9E5C1B8F2A47}"
+          DTS:ObjectName="{F4B7D2A9-6C18-4E35-A0D3-9E5C1B8F2A47}"
+          DTS:ValueIndex="0"
+          DTS:VariableName="User::FileNamePath" />
+      </DTS:ForEachVariableMappings>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Begin Transaction"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{1A6D3F8B-4E27-4C59-B1A0-5D9E2C7F3B68}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Begin Transaction"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{6F1B2E7C-0A54-4C3D-9B8E-2D4A7C5E9F10}"
+          SQLTask:SqlStatementSource="BEGIN TRANSACTION" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Commit Transaction"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{3C8F5B1D-6A49-4E7B-93C2-7F1A4E9D5B80}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Commit Transaction"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{6F1B2E7C-0A54-4C3D-9B8E-2D4A7C5E9F10}"
+          SQLTask:SqlStatementSource="COMMIT TRANSACTION" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Rollback Transaction"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{5EAB7D3F-8C6B-409D-A5E4-9B3C6A1F7D92}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Rollback Transaction"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{6F1B2E7C-0A54-4C3D-9B8E-2D4A7C5E9F10}"
+          SQLTask:SqlStatementSource="IF @@TRANCOUNT &gt; 0 ROLLBACK TRANSACTION" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Foreach Loop Over CSV Files"
+      DTS:CreationName="STOCK:FOREACHLOOP"
+      DTS:Description="Foreach Loop Container"
+      DTS:DTSID="{219C0E17-A96B-48BA-BCA5-7C64FD5C9D37}"
+      DTS:ExecutableType="STOCK:FOREACHLOOP"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Foreach Loop Over CSV Files">
+      <DTS:ForEachEnumerator
+        DTS:CreationName="Microsoft.ForEachFileEnumerator"
+        DTS:DTSID="{366E80DC-7292-41D4-9AAA-DAD67D5679FE}"
+        DTS:ObjectName="{366E80DC-7292-41D4-9AAA-DAD67D5679FE}">
+        <DTS:PropertyExpression
+          DTS:Name="Directory">@[$Project::DataFolder]</DTS:PropertyExpression>
+        <DTS:ObjectData>
+          <ForEachFileEnumeratorProperties>
+            <FEFEProperty
+              Folder="C:\1358909BCLTD\Learning\SSIS-Sample\src\Data" />
+            <FEFEProperty
+              FileSpec="*.csv" />
+            <FEFEProperty
+              FileNameRetrievalType="0" />
+            <FEFEProperty
+              Recurse="0" />
+          </ForEachFileEnumeratorProperties>
+        </DTS:ObjectData>
+      </DTS:ForEachEnumerator>
+      <DTS:Variables />
+      <DTS:Executables>
         <DTS:Executable
           DTS:refId="Package\Foreach Loop Over CSV Files\Importing the Products"
           DTS:CreationName="Microsoft.Pipeline"
@@ -616,8 +746,8 @@
                   <connections>
                     <connection
                       refId="Package\Foreach Loop Over CSV Files\Importing the Products\Products.Connections[OleDbConnection]"
-                      connectionManagerID="{E1EBEB1F-4DD2-4DD2-A7C7-23476C5E505E}:external"
-                      connectionManagerRefId="Project.ConnectionManagers[AdvWrk17]"
+                      connectionManagerID="Package.ConnectionManagers[AdvWrk17 Transaction]"
+                      connectionManagerRefId="Package.ConnectionManagers[AdvWrk17 Transaction]"
                       description="The OLE DB runtime connection used to access the database."
                       name="OleDbConnection" />
                   </connections>
@@ -812,16 +942,6 @@
           </DTS:ObjectData>
         </DTS:Executable>
       </DTS:Executables>
-      <DTS:PrecedenceConstraints>
-        <DTS:PrecedenceConstraint
-          DTS:refId="Package\Foreach Loop Over CSV Files.PrecedenceConstraints[Constraint]"
-          DTS:CreationName=""
-          DTS:DTSID="{D27CDD5F-43F5-4A83-BB95-62458D6AC749}"
-          DTS:From="Package\Foreach Loop Over CSV Files\Importing the Products"
-          DTS:LogicalAnd="True"
-          DTS:ObjectName="Constraint"
-          DTS:To="Package\Foreach Loop Over CSV Files\File System Task" />
-      </DTS:PrecedenceConstraints>
       <DTS:ForEachVariableMappings>
         <DTS:ForEachVariableMapping
           DTS:CreationName=""
@@ -844,7 +964,7 @@
       <DTS:Variables />
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
-          SQLTask:Connection="{E1EBEB1F-4DD2-4DD2-A7C7-23476C5E505E}"
+          SQLTask:Connection="{6F1B2E7C-0A54-4C3D-9B8E-2D4A7C5E9F10}"
           SQLTask:SqlStatementSource="SELECT COUNT(*)&#xA;FROM  [dbo].[ImportProducts]"
           SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
           <SQLTask:ResultBinding
@@ -866,7 +986,7 @@
       <DTS:Variables />
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
-          SQLTask:Connection="{E1EBEB1F-4DD2-4DD2-A7C7-23476C5E505E}"
+          SQLTask:Connection="{6F1B2E7C-0A54-4C3D-9B8E-2D4A7C5E9F10}"
           SQLTask:SqlStatementSource="TRUNCATE TABLE [dbo].[ImportProducts]" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
@@ -897,6 +1017,39 @@
       DTS:From="Package\Look for Row Count"
       DTS:ObjectName="Constraint 2"
       DTS:To="Package\Truncate Table" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{7A1C9E5B-0D82-4F3A-B6C7-1E4D8A2F6C93}"
+      DTS:From="Package\Begin Transaction"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\Look for Row Count" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{9C3EB07D-2FA4-415C-88E9-3A6F0C4B8EA5}"
+      DTS:From="Package\Foreach Loop Over CSV Files"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 4"
+      DTS:To="Package\Commit Transaction" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 5]"
+      DTS:CreationName=""
+      DTS:DTSID="{BE50D29F-41C6-437E-9A0B-5C82E6D0A1B7}"
+      DTS:From="Package\Commit Transaction"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 5"
+      DTS:To="Package\Archive Processed Files" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 6]"
+      DTS:CreationName=""
+      DTS:DTSID="{D072F4B1-63E8-459A-AC2D-7EA408F2C3D9}"
+      DTS:From="Package\Foreach Loop Over CSV Files"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 6"
+      DTS:To="Package\Rollback Transaction"
+      DTS:Value="1" />
   </DTS:PrecedenceConstraints>
   <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
 <!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
@@ -914,32 +1067,6 @@
           Size="174.276923076924,41.3538461538462"
           Id="Package\Foreach Loop Over CSV Files\Importing the Products"
           TopLeft="118.248688691738,64.8974314370381" />
-        <NodeLayout
-          Size="151.384615384616,41.3538461538462"
-          Id="Package\Foreach Loop Over CSV Files\File System Task"
-          TopLeft="134.08202106167,154.164096928715" />
-        <EdgeLayout
-          Id="Package\Foreach Loop Over CSV Files.PrecedenceConstraints[Constraint]"
-          TopLeft="207.580739492089,106.251277590884">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,47.912819337831"
-              Start="0,0"
-              End="0,40.412819337831">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,40.412819337831" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
         <ContainerLayout
           HeaderHeight="43"
           IsExpanded="True"
@@ -947,6 +1074,29 @@
           Size="449.723076923077,364.8"
           Id="Package\Foreach Loop Over CSV Files"
           TopLeft="362.499977943178,231.399996954153" />
+        <NodeLayout
+          Size="170,42"
+          Id="Package\Begin Transaction"
+          TopLeft="116,10" />
+        <NodeLayout
+          Size="170,42"
+          Id="Package\Commit Transaction"
+          TopLeft="500,630" />
+        <NodeLayout
+          Size="180,42"
+          Id="Package\Rollback Transaction"
+          TopLeft="880,390" />
+        <NodeLayout
+          Size="190,42"
+          Id="Package\Archive Processed Files\Move File to Processed"
+          TopLeft="120,30" />
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="450,110"
+          Size="450,153"
+          Id="Package\Archive Processed Files"
+          TopLeft="362,710" />
         <NodeLayout
           Size="141.784615384616,41.3538461538462"
           Id="Package\Truncate Table"

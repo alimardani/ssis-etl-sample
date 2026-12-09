@@ -15,20 +15,6 @@
   DTS:VersionGUID="{2871178C-DB03-4F57-8CBD-CF9DC0D37A3B}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
-  <DTS:ConnectionManagers>
-    <DTS:ConnectionManager
-      DTS:refId="Package.ConnectionManagers[.\atlas.AdvWrk17]"
-      DTS:CreationName="OLEDB"
-      DTS:DTSID="{E020FA3A-88E1-4D73-A892-12342A1C1A3E}"
-      DTS:ObjectName=".\atlas.AdvWrk17">
-      <DTS:ObjectData>
-        <DTS:ConnectionManager
-          DTS:ConnectRetryCount="1"
-          DTS:ConnectRetryInterval="5"
-          DTS:ConnectionString="Data Source=.\atlas;Initial Catalog=AdvWrk17;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;" />
-      </DTS:ObjectData>
-    </DTS:ConnectionManager>
-  </DTS:ConnectionManagers>
   <DTS:Variables />
   <DTS:Executables>
     <DTS:Executable
@@ -635,8 +621,8 @@ where [refTable].[ProductID] = ?</property>
               <connections>
                 <connection
                   refId="Package\Import Products\Lookup.Connections[OleDbConnection]"
-                  connectionManagerID="Package.ConnectionManagers[.\atlas.AdvWrk17]"
-                  connectionManagerRefId="Package.ConnectionManagers[.\atlas.AdvWrk17]"
+                  connectionManagerID="{E1EBEB1F-4DD2-4DD2-A7C7-23476C5E505E}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[AdvWrk17]"
                   description="Connection manager used to access lookup data."
                   name="OleDbConnection" />
               </connections>
@@ -923,8 +909,8 @@ WHERE ProductID = ?</property>
               <connections>
                 <connection
                   refId="Package\Import Products\OLE DB Destination.Connections[OleDbConnection]"
-                  connectionManagerID="Package.ConnectionManagers[.\atlas.AdvWrk17]"
-                  connectionManagerRefId="Package.ConnectionManagers[.\atlas.AdvWrk17]"
+                  connectionManagerID="{E1EBEB1F-4DD2-4DD2-A7C7-23476C5E505E}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[AdvWrk17]"
                   description="The OLE DB runtime connection used to access the database."
                   name="OleDbConnection" />
               </connections>
